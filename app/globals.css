@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. One accent (indigo); status colours carry meaning, never decoration. */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f2f5;
+  --border: #e5e7ec;
+  --border-strong: #d3d6de;
+  --ring-track: #e8eaef;
+  --text: #101218;
+  --muted: #596070;
+  --accent: #4f46e5;
+  --accent-weak: #eef0ff;
+  --accent-text: #4338ca;
+  --on-accent: #ffffff;
+  --green: #157a3e;
+  --green-bg: #e4f6ea;
+  --amber: #9a5a06;
+  --amber-bg: #fdf0d9;
+  --red: #b42318;
+  --red-bg: #fde9e7;
+  --on-red: #ffffff;
+  --blue: #1d4ed8;
+  --blue-bg: #e3ecff;
+  --danger: #c81e1e;
+  --on-danger: #ffffff;
+  --overlay: rgb(16 18 24 / 0.45);
+  --shadow: 0 1px 2px rgb(16 18 24 / 0.05), 0 8px 24px rgb(16 18 24 / 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b0d12;
+  --surface: #12151c;
+  --surface-2: #1a1e28;
+  --border: #232834;
+  --border-strong: #323847;
+  --ring-track: #262b37;
+  --text: #e9ebf0;
+  --muted: #a1a8b5;
+  --accent: #8b93f8;
+  --accent-weak: rgb(139 147 248 / 0.15);
+  --accent-text: #aeb4fb;
+  --on-accent: #0b0d12;
+  --green: #5fd68c;
+  --green-bg: rgb(95 214 140 / 0.13);
+  --amber: #f5b83d;
+  --amber-bg: rgb(245 184 61 / 0.13);
+  --red: #f98b85;
+  --red-bg: rgb(249 139 133 / 0.14);
+  --on-red: #1a0b0a;
+  --blue: #93b4ff;
+  --blue-bg: rgb(147 180 255 / 0.14);
+  --danger: #f87171;
+  --on-danger: #1a0b0a;
+  --overlay: rgb(0 0 0 / 0.6);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ring-track: var(--ring-track);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-weak: var(--accent-weak);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--green);
+  --color-ok-bg: var(--green-bg);
+  --color-warn: var(--amber);
+  --color-warn-bg: var(--amber-bg);
+  --color-bad: var(--red);
+  --color-bad-bg: var(--red-bg);
+  --color-on-bad: var(--on-red);
+  --color-info: var(--blue);
+  --color-info-bg: var(--blue-bg);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-overlay: var(--overlay);
+  --shadow-card: var(--shadow);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: -400px 0;
+  }
+  to {
+    background-position: 400px 0;
+  }
+}
+.animate-toast-in {
+  animation: toast-in 0.22s ease-out;
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0, var(--border) 50%, var(--surface-2) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
